@@ -86,6 +86,13 @@ Items that do not fit the canvas are shrunk automatically.
 ### image
 - `url` (https), `width`, `height`, `fit` (`cover` | `contain`), `corner` (0–1 rounding).
 - Some sites do not allow their images to be exported. The user is told to re-insert them if so.
+- The image is loaded by the user's browser when the link is opened, so the URL must be publicly
+  readable from any browser (no login, no cookies). Temporary or signed links to files uploaded to a
+  chat often cannot be read, or expire. If the image cannot be loaded, deco mojico places an empty
+  dashed **photo frame** of the same size instead, and the user can drop their photo into it.
+- When the user gives you a photo but you have no public URL for it, still add an `image` item
+  (with any placeholder https URL) where the photo should go, and tell the user to select that frame
+  in deco mojico and use “画像を入れる / Insert image” to add their photo.
 
 ## animation (v10)
 
