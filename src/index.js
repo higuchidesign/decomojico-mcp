@@ -5,7 +5,7 @@ import CATALOG from './catalog.js';
 import GUIDE from './guide.js';
 
 const PROTOCOL = '2025-06-18';
-const SERVER = { name: 'deco-mojico', version: '1.0.0' };
+const SERVER = { name: 'deco-mojico', version: '1.0.1' };
 const MAX_LINK = 60000; // characters; longer links get cut by some apps
 
 // ---------- helpers ----------
@@ -149,46 +149,46 @@ const TOOLS = [
     name: 'get_spec_guide',
     title: 'How to write a deco mojico design',
     description: 'Read this first. Explains the deco-spec JSON format used by build_design, with an example and design tips.',
-    inputSchema: { type: 'object', properties: {} }, annotations: ro,
+    inputSchema: { type: 'object', properties: {} }, annotations: { title: 'How to write a deco mojico design', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_styles',
     title: 'List text styles',
     description: 'Decorated text styles (gold, neon, knockout, christmas, …). Use the id in items[].style.',
     inputSchema: { type: 'object', properties: { ...langProp, category: { type: 'string', description: 'Filter by category, e.g. Glow, Metal, Japanese, Pop' }, query: { type: 'string', description: 'Search words' } } },
-    annotations: ro,
+    annotations: { title: 'List text styles', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_animations',
     title: 'List animation effects',
     description: 'Animation effects for in, emphasis and out, with default duration, whether they take a direction, and matching sound.',
     inputSchema: { type: 'object', properties: { ...langProp, kind: { type: 'string', enum: ['in', 'emphasis', 'out'] }, category: { type: 'string', description: 'basic, dyn, art, fx2 (in/out) or the emphasis categories' } } },
-    annotations: ro,
+    annotations: { title: 'List animation effects', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_shapes',
     title: 'List shapes',
     description: 'Shapes (stars, speech bubbles, ribbons, arrows, …) and their options.',
-    inputSchema: { type: 'object', properties: { ...langProp, query: { type: 'string' } } }, annotations: ro,
+    inputSchema: { type: 'object', properties: { ...langProp, query: { type: 'string' } } }, annotations: { title: 'List shapes', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_fonts',
     title: 'List fonts',
     description: 'Fonts by group: jg/jm/jd/jr Japanese gothic/mincho/display/round, ld/ls/lf/lc Latin display/sans/serif/script, ko Korean, sc/tc Chinese.',
-    inputSchema: { type: 'object', properties: { group: { type: 'string' }, query: { type: 'string' } } }, annotations: ro,
+    inputSchema: { type: 'object', properties: { group: { type: 'string' }, query: { type: 'string' } } }, annotations: { title: 'List fonts', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_extras',
     title: 'List sizes, patterns, sounds and moods',
     description: 'Canvas size presets, background patterns, sound effects and auto-animation moods.',
-    inputSchema: { type: 'object', properties: { ...langProp } }, annotations: ro,
+    inputSchema: { type: 'object', properties: { ...langProp } }, annotations: { title: 'List sizes, patterns, sounds and moods', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'build_design',
     title: 'Build a design link',
     description: 'Checks a deco-spec and returns a link that opens the finished design in deco mojico, where the user can edit it and export PNG/SVG/PDF/GIF/MP4. Nothing is stored on a server. If errors are returned, fix the spec and call again.',
     inputSchema: { type: 'object', properties: { spec: { type: 'object', description: 'The deco-spec object (see get_spec_guide)' } }, required: ['spec'] },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { title: 'Build a design link', readOnlyHint: true, openWorldHint: false },
   },
 ];
 
