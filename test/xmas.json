@@ -1,0 +1,123 @@
+{
+ "format": "deco-spec",
+ "version": 1,
+ "name": "Xmas SALE",
+ "canvas": {
+  "size": "sns-square"
+ },
+ "background": {
+  "pattern": {
+   "type": "sparkle",
+   "color": "#1e5a40",
+   "background": "#0b3d2e",
+   "scale": 2
+  }
+ },
+ "items": [
+  {
+   "id": "star1",
+   "type": "shape",
+   "shape": "star",
+   "style": "gold",
+   "width": 140,
+   "position": "top-left"
+  },
+  {
+   "id": "star2",
+   "type": "shape",
+   "shape": "star",
+   "style": "gold",
+   "width": 100,
+   "position": {
+    "x": "85%",
+    "y": "18%"
+   }
+  },
+  {
+   "id": "title",
+   "type": "text",
+   "text": "X'mas\nSALE",
+   "style": "gold",
+   "font": "Dela Gothic One",
+   "position": "center"
+  },
+  {
+   "id": "sub",
+   "type": "text",
+   "text": "12/20–12/25 全品20%OFF",
+   "style": "knockout",
+   "size": 64,
+   "position": "bottom"
+  },
+  {
+   "id": "ko",
+   "type": "text",
+   "text": "메리 크리스마스",
+   "style": "christmas",
+   "size": 50,
+   "position": {
+    "x": "50%",
+    "y": "72%"
+   }
+  },
+  {
+   "id": "band",
+   "text": "12.24 PARTY",
+   "style": "simple-shadow",
+   "color": "#ffffff",
+   "size": 40,
+   "box": {
+    "color": "#c0392b",
+    "radius": 1,
+    "outline": {
+     "color": "#ffffff",
+     "width": 4
+    }
+   },
+   "position": "bottom"
+  }
+ ],
+ "animation": {
+  "sound": true,
+  "steps": [
+   {
+    "item": "star1",
+    "kind": "in",
+    "effect": "pop"
+   },
+   {
+    "item": "star2",
+    "kind": "in",
+    "effect": "pop",
+    "start": "with",
+    "delay": 0.1
+   },
+   {
+    "item": "title",
+    "kind": "in",
+    "effect": "stamp",
+    "perChar": true,
+    "sound": true
+   },
+   {
+    "item": "sub",
+    "kind": "in",
+    "effect": "slide",
+    "from": "bottom"
+   },
+   {
+    "item": "title",
+    "kind": "emphasis",
+    "effect": "shine",
+    "repeat": 2
+   },
+   {
+    "item": "band",
+    "kind": "in",
+    "effect": "slide",
+    "from": "random",
+    "perChar": true
+   }
+  ]
+ }
+}

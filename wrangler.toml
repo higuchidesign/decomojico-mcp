@@ -1,0 +1,12 @@
+name = "decomojico-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 独自ドメイン（mojico.ai が同じ Cloudflare アカウントにあれば、デプロイ時に自動で設定されます）
+routes = [
+  { pattern = "mcp.mojico.ai", custom_domain = true }
+]
+
+[vars]
+# アプリの URL（最後の / まで）。独自ドメインに移したらここを書き換えて再デプロイ。
+APP_URL = "https://deco.mojico.ai/"

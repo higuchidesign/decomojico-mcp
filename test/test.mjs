@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import W from '../src/index.js';
+const env = { APP_URL: 'http://localhost:8766/index.html' };
+let n = 0;
+const rpc = async (method, params, id = ++n) => {
+  const r = await W.fetch(new Request('http://x/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id, method, params }) }), env);
+  return r.status === 202 ? null : r.json();
+};
+const call = async (name, args) => (await rpc('tools/call', { name, arguments: args })).result;
+const J = r => JSON.parse(r.content[0].text);
+const as = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); } console.log('ok ', m); };
+
+const ini = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } });
+as(ini.result.serverInfo.name === 'deco-mojico', 'initialize');
+as((await W.fetch(new Request('http://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }), env)).status === 202, 'notification 202');
+as((await rpc('tools/list')).result.tools.length === 7, 'tools/list');
+as((await call('get_spec_guide')).content[0].text.includes('deco-spec'), 'guide');
+const st = J(await call('list_styles', { lang: 'ja', query: 'ゴールド' }));
+as(st.some(s => s.id === 'gold'), 'list_styles ja query: ' + st.map(s => s.id).join(','));
+as(J(await call('list_animations', { kind: 'in', category: 'basic' })).in.length > 5, 'list_animations');
+as(J(await call('list_shapes', { query: 'bubble' })).length > 0, 'list_shapes');
+as(J(await call('list_fonts', { group: 'ko' })).length > 0, 'list_fonts');
+as(J(await call('list_extras', { lang: 'ko' })).moods.length === 5, 'list_extras');
+const bad = await call('build_design', { spec: { items: [{ id: 't', text: 'Hi', style: 'gld' }], animation: { steps: [{ item: 'x', effect: 'popp' }] } } });
+const bw = J(await call('build_design', { spec: { items: [{ id: 't', text: 'Hi' }], animation: { steps: [{ item: 't', effect: 'slide', direction: 'up' }] } } })).warnings;
+as(bw.some(w => w.includes('use "from"')), 'direction warning');
+as(bad.isError && J(bad).errors.length === 3, 'build_design errors: ' + J(bad).errors.join(' | '));
+const spec = JSON.parse(fs.readFileSync(process.argv[2] || new URL('./xmas.json', import.meta.url), 'utf8'));
+const good = await call('build_design', { spec });
+as(!good.isError, 'build_design ok ' + JSON.stringify(J(good).warnings));
+fs.writeFileSync('/tmp/mcp/lasturl.txt', J(good).open_url);
+console.log('url length', J(good).open_url.length);
+as((await rpc('nope')).error.code === -32601, 'unknown method');
