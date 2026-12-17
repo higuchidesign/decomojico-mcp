@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.higuchidesign/decomojico",
+  "title": "deco mojico",
+  "description": "Make decorated, animated text designs (POPs, posters, social posts) from a chat. Free, no login.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mojico.ai/en/ai/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mojico.ai/mcp"
+    }
+  ]
+}

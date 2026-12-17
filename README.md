@@ -1,4 +1,67 @@
-# deco mojico MCP 窓口（Cloudflare Workers 版）
+# deco mojico MCP server
+
+<!-- mcp-name: io.github.higuchidesign/decomojico -->
+
+Make decorated, animated text designs from a chat with Claude, ChatGPT or any MCP client.
+Ask "make a cute POP for our new strawberry latte, ¥580, with a little motion" and you get a link
+that opens the finished design in [deco mojico](https://deco.mojico.ai/), a free browser-based lettering editor.
+Edit it there, then export PNG / SVG / PDF / GIF / MP4.
+
+- **Endpoint:** `https://mcp.mojico.ai/mcp` (Streamable HTTP)
+- **Auth:** none. Free, no sign-up
+- **Storage:** none. The design blueprint lives inside the returned link; nothing is stored on the server
+- **Docs:** https://mojico.ai/en/ai/ ・ **Privacy:** https://mojico.ai/en/privacy/ ・ **Contact:** info@mojico.ai
+
+## What it can do
+
+- 100 decorated text styles (neon, gold, sticker, 3D, knockout, Japanese, seasonal…)
+- 90+ entrance / emphasis / exit animations with optional sound effects, multi-page slideshows
+- Shapes (stars, speech bubbles, ribbons, arrows…), background patterns, text bands (“zabuton” boxes)
+- Fonts for Japanese, Latin, Korean and Chinese
+- Canvas presets for Instagram, X, YouTube thumbnails, A4 posters, business cards and more
+
+## Tools
+
+| Tool | Type | What it does |
+|---|---|---|
+| `get_spec_guide` | read-only | How to write a deco-spec design (format, example, tips) |
+| `list_styles` | read-only | Text styles, filterable by category or keyword |
+| `list_animations` | read-only | Animation effects (in / emphasis / out) |
+| `list_shapes` | read-only | Shapes and their options |
+| `list_fonts` | read-only | Fonts by group (Japanese, Latin, Korean, Chinese) |
+| `list_extras` | read-only | Canvas sizes, patterns, sounds, auto-animation moods |
+| `build_design` | read-only | Validates a deco-spec and returns a link that opens the design |
+
+## Connect
+
+- **Claude:** Customize → Connectors → Add → Custom → Web → URL `https://mcp.mojico.ai/mcp`
+- **ChatGPT:** Settings → Apps → Advanced settings → Developer mode → Create app → URL above, no authentication
+- **Claude Code:** `claude mcp add --transport http decomojico https://mcp.mojico.ai/mcp`
+- **Other clients (JSON config):**
+
+```json
+{ "mcpServers": { "decomojico": { "type": "http", "url": "https://mcp.mojico.ai/mcp" } } }
+```
+
+## Example prompts
+
+- “Make a warm bakery POP that says ‘Fresh from the oven’”
+- “HAPPY BIRTHDAY in a poppy style with a sparkly entrance animation”
+- “An Instagram square for our Christmas sale, Dec 20–25, 20% off”
+- “한글로 ‘사랑해’ 를 귀엽게 만들어 줘”
+
+## Privacy
+
+The server only answers tool calls: it returns catalog lists, and validates and compresses the blueprint it receives into a link.
+It does not store blueprints, and it does not receive or record any other part of your conversation. Full policy: https://mojico.ai/en/privacy/
+
+## License
+
+The server code in this repository is provided for running the deco mojico connector. Designs you make are yours; see the [Terms of Use](https://mojico.ai/en/terms/).
+
+---
+
+# 日本語：deco mojico MCP 窓口（Cloudflare Workers 版）
 
 Claude や ChatGPT などの AI から deco mojico を使えるようにする「窓口」です。
 
