@@ -1,5 +1,7 @@
 # deco mojico MCP server
 
+[![mcptry](https://mcptry.com/badge/io.github.higuchidesign/decomojico)](https://mcptry.com/servers/io.github.higuchidesign/decomojico)
+
 <!-- mcp-name: io.github.higuchidesign/decomojico -->
 
 Make decorated, animated text designs from a chat with Claude, ChatGPT or any MCP client.
