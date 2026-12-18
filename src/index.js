@@ -5,7 +5,7 @@ import CATALOG from './catalog.js';
 import GUIDE from './guide.js';
 
 const PROTOCOL = '2025-06-18';
-const SERVER = { name: 'deco-mojico', version: '1.0.1' };
+const SERVER = { name: 'deco-mojico', version: '1.0.2' };
 const MAX_LINK = 60000; // characters; longer links get cut by some apps
 
 // ---------- helpers ----------
@@ -142,7 +142,7 @@ function validate(spec) {
 }
 
 // ---------- tools ----------
-const langProp = { lang: { type: 'string', enum: LANGS, description: 'Language for names (default en)' } };
+const langProp = { lang: { type: 'string', enum: LANGS, description: 'Language for the display names in the result: ja, en, zh or ko (default en). Ids are the same in every language.' } };
 const ro = { readOnlyHint: true, openWorldHint: false };
 const TOOLS = [
   {
@@ -155,27 +155,27 @@ const TOOLS = [
     name: 'list_styles',
     title: 'List text styles',
     description: 'Decorated text styles (gold, neon, knockout, christmas, …). Use the id in items[].style.',
-    inputSchema: { type: 'object', properties: { ...langProp, category: { type: 'string', description: 'Filter by category, e.g. Glow, Metal, Japanese, Pop' }, query: { type: 'string', description: 'Search words' } } },
+    inputSchema: { type: 'object', properties: { ...langProp, category: { type: 'string', description: 'Filter by category, e.g. Glow, Metal, Japanese, Pop' }, query: { type: 'string', description: 'Search words in the style id, name or category, e.g. neon, gold, sticker' } } },
     annotations: { title: 'List text styles', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_animations',
     title: 'List animation effects',
     description: 'Animation effects for in, emphasis and out, with default duration, whether they take a direction, and matching sound.',
-    inputSchema: { type: 'object', properties: { ...langProp, kind: { type: 'string', enum: ['in', 'emphasis', 'out'] }, category: { type: 'string', description: 'basic, dyn, art, fx2 (in/out) or the emphasis categories' } } },
+    inputSchema: { type: 'object', properties: { ...langProp, kind: { type: 'string', enum: ['in', 'emphasis', 'out'], description: 'Only effects of this kind: in (entrance), emphasis, or out (exit). Leave out for all three.' }, category: { type: 'string', description: 'Effect category: basic, dyn, art or fx2 for in/out effects, or an emphasis category. Leave out for all.' } } },
     annotations: { title: 'List animation effects', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_shapes',
     title: 'List shapes',
     description: 'Shapes (stars, speech bubbles, ribbons, arrows, …) and their options.',
-    inputSchema: { type: 'object', properties: { ...langProp, query: { type: 'string' } } }, annotations: { title: 'List shapes', readOnlyHint: true, openWorldHint: false },
+    inputSchema: { type: 'object', properties: { ...langProp, query: { type: 'string', description: 'Search words in the shape id or name, e.g. star, bubble, ribbon, arrow' } } }, annotations: { title: 'List shapes', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_fonts',
     title: 'List fonts',
     description: 'Fonts by group: jg/jm/jd/jr Japanese gothic/mincho/display/round, ld/ls/lf/lc Latin display/sans/serif/script, ko Korean, sc/tc Chinese.',
-    inputSchema: { type: 'object', properties: { group: { type: 'string' }, query: { type: 'string' } } }, annotations: { title: 'List fonts', readOnlyHint: true, openWorldHint: false },
+    inputSchema: { type: 'object', properties: { group: { type: 'string', enum: ['jg', 'jm', 'jd', 'jr', 'ld', 'ls', 'lf', 'lc', 'ko', 'sc', 'tc'], description: 'Font group: jg/jm/jd/jr Japanese gothic/mincho/display/round, ld/ls/lf/lc Latin display/sans/serif/script, ko Korean, sc Simplified Chinese, tc Traditional Chinese' }, query: { type: 'string', description: 'Search words in the font name, e.g. Rounded, Mincho, Pop' } } }, annotations: { title: 'List fonts', readOnlyHint: true, openWorldHint: false },
   },
   {
     name: 'list_extras',

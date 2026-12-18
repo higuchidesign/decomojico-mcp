@@ -3,12 +3,25 @@
   "name": "io.github.higuchidesign/decomojico",
   "title": "deco mojico",
   "description": "Make decorated, animated text designs (POPs, posters, social posts) from a chat. Free, no login.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://mojico.ai/en/ai/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.mojico.ai/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/higuchidesign/decomojico-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://deco.mojico.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
